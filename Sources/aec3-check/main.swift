@@ -103,11 +103,11 @@ if folders.first == "--seconds" {
     folders.removeFirst(2)
 }
 if folders.first == "--write" {
-    let levels = madeUpCases().flatMap { item in
+    let stored = madeUpCases().flatMap { item -> [Float] in
         let output = reference.run(item.microphone, item.played, room: item.room)
         return levels(output.0) + levels(output.1)
     }
-    try levels.withUnsafeBytes { try Data($0).write(to: URL(fileURLWithPath: folders[1])) }
+    try stored.withUnsafeBytes { try Data($0).write(to: URL(fileURLWithPath: folders[1])) }
     exit(0)
 }
 for item in madeUpCases() { compare(item, reference) }

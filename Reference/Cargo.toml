@@ -1,0 +1,18 @@
+[package]
+name = "aec3-reference"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-3-Clause"
+publish = false
+description = "The Rust version behind a C interface, to compare the Swift package with"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+sonora-aec3 = "=0.3.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"

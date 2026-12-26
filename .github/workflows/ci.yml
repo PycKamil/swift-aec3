@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - name: Test
+        run: swift test
+      - name: Build for iOS
+        run: xcodebuild build -quiet -scheme AEC3 -destination generic/platform=iOS -derivedDataPath .build/ios
+
+  same-as-rust:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with the Rust version, bit by bit
+        run: scripts/compare.sh
